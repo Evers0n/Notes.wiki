@@ -1,0 +1,1 @@
+Cloud Formation não é a mesma coisa que SQS, mas sim um template que você usa para criar as coisas de forma automática. As "coisas" criadas usando cloud formation são enviadas para o Amazon S3. Você pode ter um cloud formation formatado em JSON ou YAML. 
