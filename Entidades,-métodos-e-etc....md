@@ -7,8 +7,8 @@ Para aquele projeto, criaram vários mini projetinhos dentro de uma solução. P
 A estrutura daquele projeto era basicamente essa daqui:
 
 > Solution DCK.Api.Contratos (ela é composta de 14 mini projetos)
-> Domain (é um dos mini projetos)
-> Entity (é a pasta destinada para as entidades do mini projeto 'Domain')
+> Domain (era um dos mini projetos)
+> Entity (era a pasta destinada para as entidades do mini projeto 'Domain')
 
 ***Dentro da pasta Entity há as entidades que fazem parte do projeto, e há algumas pastas com os seguintes nomes:
 Acumulo, Api, Authorize, Email, Graficos, Orquestrador, Premio, Relatorios, RelatorioSubledger***
