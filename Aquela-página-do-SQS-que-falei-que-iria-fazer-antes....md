@@ -5,7 +5,7 @@ Ele funciona por meio de filas, e tem tipos diferentes de filas. Vamos a elas:
 Fila padrão:
 Esse é o tipo predefinido pela Amazon entre as filas oferecidas. Elas permitem que o usuário tenha uma quantidade praticamente ilimitada de transações por segundo e garantem a entrega de uma mensagem pelo menos uma vez. Ocasionalmente (culpa da arquitetura altamente distribuida), mais de uma cópia de mensagem pode ser entregue fora de ordem. De toda forma, filas padrão oferecem a melhor ordenação possível, o que garante a entrega das mensagens na mesma ordem em que foram enviadas.
 
-Filas FIFO (não fifa)
+Filas FIFO (não fifa):
 First In, First Out ou FIFO, é um tipo de fila que complementa a fila padrão. Os recursos mais importantes desse tipo de fila são a entrega FIFO e o processamento exatamente uma vez: a ordem em que as mensagens são enviadas e recebidas é preservada com rigor e uma mensagem é entregue uma vez e permanece disponível até que seja processada e exlcuida pelo cliente.
 - Duplicatas não são inseridas na fila
 - Filas FIFO são compativeis com grupos de mensagens que permitem vários fluxos ordenados dentro de uma úica fila
