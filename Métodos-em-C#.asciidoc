@@ -4,7 +4,8 @@
 
 Como os métodos funcionam?
 
- - Um programa faz com que as instruções sejam executadas "ligando" para o método e especificando os argumentos necessários para o método. Obs: Em C#, todas as declarações executadas são realizadas no contexto de um método. 
+ - Um programa faz com que as instruções sejam executadas "ligando" para o método e especificando os argumentos necessários para o método.
+ Nota: Em C#, todas as declarações executadas são realizadas no contexto de um método. 
 
 O método é o ponto de entrada para cada aplicação C# e é chamado pelo tempo de execução do idioma comum (CLR) quando o programa é iniciado. No caso, Main.
 
