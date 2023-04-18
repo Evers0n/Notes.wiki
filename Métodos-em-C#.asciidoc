@@ -1,4 +1,4 @@
-O que é um método?
+**O que é um método?**
 
 - Métodos são blocos de código que contem uma série de instruções. 
 
@@ -8,5 +8,24 @@ Como os métodos funcionam?
 
 O método é o ponto de entrada para cada aplicação C# e é chamado pelo tempo de execução do idioma comum (CLR) quando o programa é iniciado. No caso, Main.
 
-Assinatura dos métodos:
 
+**Assinatura dos métodos**:
+
+Os métodos em C# são declarados em _classes_, _structs_ ou _interfaces_ especificando seus níveis de acesso, modificadores opcionais, valor retornado, nome do método e parâmetros. 
+
+Exemplo:
+
+abstract class Coquinho{
+
+//público pode ser chamado por qualquer classe.
+    public void Latido(){
+       //parâmetros
+    }
+      //protected  não pode ser chamado por qualquer classe.
+      protected void Mordida(){
+      //parâmetros
+      }
+}
+
+
+Acesso aos métodos
