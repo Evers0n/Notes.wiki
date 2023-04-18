@@ -149,4 +149,50 @@ public ref double GetEstimatedDistance()
 {
    return ref estDistance;
 }
----
+----
+
+A palavra-chave _return_ também interrompe a execução do método. Se o tipo de retorno for _void_, uma instrução _return_ sem um valor ainda será útil para interromper a execução do método. Sem o _return_, a execução do método será interrompida quando chegar ao final do bloco de código. Métodos com um tipo de retorno não nulo devem usar a _return_ para retornar um valor. 
+Por exemplo:
+
+----
+class SimpleMath
+{
+   public int AddTwoNumbers (int number1, int number2)
+   {
+      return number1 + number2;
+   }
+
+   public int SquareANumber (int number)
+   {
+      return number * number;
+   }
+}
+
+----
+
+Para usar um valor retornado de um método, o método de chamada pode usar a própria chamada de método em qualquer lugar que um valor do mesmo tipo seria suficiente. Você também pode atribuir o valor retornado a uma variável. 
+
+Por exemplo...
+
+----
+int result = obj.AddTwoNumbers(1,2);
+result = obj.SquareANumber(result);
+Console.WriteLine(result);
+
+&
+
+result = obj.SquareANumber(obj.AddTwoNumbers(1,2));
+Console.WriteLine(result);
+
+----
+
+Usar uma variável local, nesse caso, _result_, para armazenar um valor é opcional. Isso pode ajudar a legibilidade do código ou pode ser necessário se você precisar armazenar o valor original do argumento para todo o escopo do método.
+Para usar o valor retornado de um método por referência, você deve declarar uma variável _ref local_ se você pretende modificar seu valor. Por exemplo, se o método _Planet.GetEstimatedDistance_ retorna um valor _Double_ por referência, você pode definir como uma variável _ref_ local com um código assim:
+
+----
+ref double distance = ref Planet.GetEstimatedDistance();
+
+----
+
+
+
