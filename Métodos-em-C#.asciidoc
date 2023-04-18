@@ -15,17 +15,30 @@ Os métodos em C# são declarados em _classes_, _structs_ ou _interfaces_ especi
 
 Exemplo:
 
+----
 abstract class Coquinho{
 
 //público pode ser chamado por qualquer classe.
+
+
     public void Latido(){
+
        //parâmetros
+
     }
+
       //protected  não pode ser chamado por qualquer classe.
+
       protected void Mordida(){
+
       //parâmetros
+
       }
+
 }
 
+----
 
-Acesso aos métodos
+**Acesso aos métodos:**
+
+Chamar um método em um objeto é como acessar um campo. Após o nome do objeto, adicionem um ponto final, o nome do método e parênteses. Os argumentos são listados dentro dos parênteses e são separados por vírgulas. Os métodos da classe Coquinho podem, portanto ser chamados como no exemplo a seguir:
