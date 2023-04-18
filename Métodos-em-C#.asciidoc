@@ -39,6 +39,25 @@ abstract class Coquinho{
 
 ----
 
-**Acesso aos métodos:**
+**Acesso aos métodos:**                                                                                                                                       
+  Chamar um método em um objeto é como acessar um campo. Após o nome do objeto, adicionem um ponto final, o nome do método e parênteses. Os argumentos são listados dentro dos parênteses e são separados por vírgulas. Os métodos da classe Coquinho podem, portanto ser chamados como no exemplo a seguir
 
-Chamar um método em um objeto é como acessar um campo. Após o nome do objeto, adicionem um ponto final, o nome do método e parênteses. Os argumentos são listados dentro dos parênteses e são separados por vírgulas. Os métodos da classe Coquinho podem, portanto ser chamados como no exemplo a seguir:
+----
+
+// os dois pontos significam herança. Logo TesteCoquinho herda os campos e métodos da classe Coquinho.
+class TesteCoquinho : Coquinho{
+    public override double GetTopSpeed()
+     {
+        return 108.4;
+     }
+
+     static void Main()
+     {
+          TestCoquinho xibinho = new TestCoquinho();
+          
+          xibinho.Latido();
+          xibinho.Mordida();
+     }
+}
+----
+
