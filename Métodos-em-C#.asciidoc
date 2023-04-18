@@ -68,5 +68,85 @@ class TesteCoquinho : Coquinho {
           xibinho.Mordida();
      }
 }
+----
+
+**Parâmetros de método x argumentos**
+
+A definição especifica os nomes e tipos de qualquer parâmetro obrigatório. Quando o código de chamada chama o método, ele entrega valores concretos para cada parâmetro (Esses valores são os argumentos). Os argumentos devem ser compatíveis com o tipo de parâmetro, mas o nome do argumento (se tiver né?!) usado no código de chamada não precisa ser o mesmo que o parâmetro chamado definido no método. 
+Assim:
+
+----
+
+public void Caller()
+{
+    int numA = 4;
+    // Call with an int variable.
+    int productA = Square(numA);
+
+    int numB = 32;
+    // Call with another int variable.
+    int productB = Square(numB);
+
+    // Call with an integer literal.
+    int productC = Square(12);
+
+    // Call with an expression that evaluates to int.
+    productC = Square(productA * 3);
+}
+
+int Square(int i)
+{
+    // Store input argument in a local variable.
+    int input = i;
+    return input * input;
+}
+
+----
+
+**Passando por referência x Passando por valor**
+Por padrão, quando uma instância de um tipo de valor é passada para um método, sua cópia é passada em vez da própria instância. Assim, as alterações no argumento não fazem nada com a instância original no método de chamada. Para passar uma instância de tipo de valor por referência, use a palavra-chave _Ref_. 
+
+Quando um objeto de tipo de referência é passado para um método, uma referência ao objeto é passada. Ou seja, o método não recebe o objeto original e sim uma referência de onde ele está. Se você alterar um objeto usando essa referência, a alteração será refletida no argumento no método de chamada, mesmo se você passar o objeto por valor.
+
+Um exemplo de uso do _Ref_:
+
+----
+public class KarolindaRefType
+{
+     public int value;
+}
+
+----
+
+Se você passar um objeto com base nesse tipo para um método, uma referência ao objeto será passada.
+Mais exemplos:
+
+----
+public static void CapivaTestRefType()
+{
+  KarolindaRefType rt = mew KarolindaRefType();
+  rt.value = 44;
+  ModifyObject(rt);
+  Console.WriteLine(rt.value);
+}
+
+static void ModifyObject(KarolindaRefType obj)
+{
+   obj.value = 33;
+}
+
+----
+
+Se olharmos os dois exemplos, podemos perceber que ambos os códigos fazem a mesma coisa, mas como um tipo de referência é usado, o resultado é diferente. A modificação feita em _ModifyObject_ para o campo _value_ do parâmetro _obj_, também altera o campo _value_ do argumento, _rt_, no método _CapivaTestRefType_. O método _CapivaTestRefType_ exibe 33 como a saída. 
 
 
+**Valores retornados**
+Os métodos podem retornar um valor para o chamador. Se o tipo de retorno (o tipo listado antes do nome do método) não for _void_, o método poderá retornar o valor usando a instrução _return_. Uma instrução com a palavra-chave _return_ seguida por uma variável que corresponde ao tipo de retorno retornará esse valor ao chamador do método. 
+O valor pode ser retornado ao chamador por valor ou por referência. Valores são retornados ao chamador por referência a _ref_ palavra-chave é usada na assinatura do método e segue cada palavra-chave _return_. Por exemplo, a instrução de retorno e a assinatura de método a seguir indicam que o método retorna uma variável chamada _estDistance_ por  referência para o chamador.
+
+----
+public ref double GetEstimatedDistance()
+{
+   return ref estDistance;
+}
+---
