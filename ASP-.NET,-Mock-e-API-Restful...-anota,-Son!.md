@@ -37,7 +37,7 @@ Podemos dividir em etapas o funcionamento de uma API Restful:
 A linha de status contém um código de status de três dígitos que comunica o sucesso ou a falha da solicitação. Por exemplo: Os códigos 200 "e alguma coisa" indicam êxito, os 400 ou 500 "e alguma coisa" indicam erro e os 300 e "alguma coisa" indicam redirecionamento de URL.
 
 **Os status mais comuns:**
-200: resposta genérica de êxito
-201: Resposta do método POST (êxito)
-400: solicitação incorreta que o servidor não pode processar
+200: resposta genérica de êxito,
+201: Resposta do método POST (êxito),
+400: solicitação incorreta que o servidor não pode processar,
 404: recurso não encontrado (_esse é famoso_)
