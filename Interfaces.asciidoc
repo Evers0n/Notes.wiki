@@ -1,5 +1,4 @@
 **O que é uma interface?**
-
    Em C# uma interface é um elemento do projeto que contém definições para um grupo de funcionalidades relacionadas que uma classe ou estrutura podem implementar. Ela pode definir métodos static, que devem ter uma implementação. (_caso não sejam implementadas, o compilador lança uma Not Implemented Exception_). 
 
 Uma interface pode definir uma implementação padrão para membros. Ela pode não declarar dados de instância, como campos, propriedades implementadas automaticamente ou eventos semelhantes a propriedades. Usando interfaces, você pode, por exemplo, incluir o comportamento de várias fontes em uma classe. **Essa funcionalidade é importante em C# porque a linguagem não dá suporte a várias heranças de classes.** Além disso, use uma interface se você deseja simular a herança para _structs_, pois eles não podem herdar de outro _struct_ ou classe.
