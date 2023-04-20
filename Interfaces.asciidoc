@@ -12,4 +12,12 @@ interface IEquatable<T>
 }
 ----
 
+O nome da interface deve ser um nome indicador válido em C#. Por convenção, os nomes de interface começam com uma letra maiúscula I. 
+Exemplo: 
 
+----
+interface "ICapivara"<capivara>
+{
+  public string capivara { get; set;}
+}
+----
