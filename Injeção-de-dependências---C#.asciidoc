@@ -1,0 +1,40 @@
+Existe um suporte ao padrão de injeção de dependência por parte do .NET, que é uma técnica para conseguir IoC (Inversão de dependência) entre classes e suas dependências. A injeção de dependência no .NET é uma parte interna da estrutura, juntamente com a configuração, o registro em log e o padrão de opções. Uma dependência é um objeto do qual outro objeto depende. Como exemplo, vamos examinar a classe _MessageWriter_ abaixo, com um método _Write_ do qual outras classes em um aplicativo dependem:
+
+----
+//Em C#
+
+public class MessageWriter
+{
+    public void Write(string message)
+    {
+        Console.WriteLine($"MessageWriter.Write(message: \"{message}\")");
+    }
+}
+----
+
+Uma classe pode criar uma instância da classe _MessageWriter_ para usar seu método _Write_. Olhe o exemplo abaixo, onde _MessageWriter_ é uma dependência da classe _Worker_:
+
+
+----
+//Em C#
+
+public class Worker : Background Service
+{
+    private readonly MessageWriter _messageWriter = new MessageWriter();
+    
+    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    {
+       while (!stoppingToken.IsCancellationRequested)
+       {
+             _messageWriter.Write($"Worker running at: {DateTimeOffset.Now}");
+             await Task.Delay(1000, stoppingToken);
+       }
+    }
+}
+----
+
+A classe cria e depende diretamente da instância _MessageWriter_. As dependências embutidas em código (como no exemplo anterior) são problemáticas e devem ser evitadas por estes motivos:
+
+* Para substituir _MessageWriter_ por uma implementação diferente, a classe _Worker_ deve ser modificada. 
+* Se _MessageWriter_ tiver dependências, elas também deverão ser configuradas pela classe _Worker_. Em um projeto grande com várias classes dependendo da _MessageWriter_, o código de configuração fica pulverizado por todo o aplicativo.
+* É difícil testar a unidade dessa implementação. O aplicativo deve usar uma simulação ou stub da classe _MessageWriter_, o que não é possível com essa abordagem. 
